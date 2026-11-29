@@ -476,6 +476,25 @@ body {
   transform: scale(0.97);
 }
 
+.back-btn {
+  display: block;
+  margin: 14px auto 0;
+  padding: 10px 18px;
+  color: #ad1457;
+  background: transparent;
+  border: 2px solid #ff69b4;
+  border-radius: 50px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.back-btn:hover {
+  color: white;
+  background: #ff69b4;
+}
+
 /* Confetti */
 #confetti {
   position: fixed;

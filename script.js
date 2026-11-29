@@ -22,6 +22,7 @@ const albumScene = document.getElementById('albumScene');
 const albumGrid = document.getElementById('albumGrid');
 const finalMessage = document.getElementById('finalMessage');
 const heartsBtn = document.getElementById('heartsBtn');
+const backBtn = document.getElementById('backBtn');
 const heartsBg = document.getElementById('heartsBg');
 const balloonsContainer = document.getElementById('balloons');
 const confettiCanvas = document.getElementById('confetti');
@@ -48,6 +49,7 @@ function createBackgroundHearts() {
 giftBox.addEventListener('click', () => {
   if (opened) return;
   opened = true;
+  document.getElementById('hint').style.opacity = '0';
 
   // Open lid with nice 3D motion
   lid.classList.add('open');
@@ -58,9 +60,6 @@ giftBox.addEventListener('click', () => {
 
   // Confetti explosion
   burstConfetti(100);
-
-  // Hide hint
-  document.getElementById('hint').style.opacity = '0';
 
   // Transition to album
   setTimeout(() => {
@@ -75,6 +74,35 @@ giftBox.addEventListener('click', () => {
       buildAlbum();
     }, 900);
   }, 3000);
+});
+
+backBtn.addEventListener('click', () => {
+  albumScene.style.transition = 'opacity 0.4s ease';
+  albumScene.style.opacity = '0';
+
+  setTimeout(() => {
+    albumScene.classList.add('hidden');
+    albumScene.style.opacity = '';
+    albumScene.style.transition = '';
+
+    giftScene.style.display = '';
+    giftScene.style.opacity = '0';
+    lid.classList.remove('open');
+    giftBox.classList.remove('opened');
+    balloonsContainer.replaceChildren();
+    document.getElementById('hint').style.opacity = '';
+
+    requestAnimationFrame(() => {
+      giftScene.style.transition = 'opacity 0.4s ease';
+      giftScene.style.opacity = '1';
+    });
+
+    setTimeout(() => {
+      giftScene.style.opacity = '';
+      giftScene.style.transition = '';
+      opened = false;
+    }, 450);
+  }, 400);
 });
 
 // ========== BALLOONS ==========
@@ -93,6 +121,11 @@ function createBalloons() {
 
 // ========== ALBUM ==========
 function buildAlbum() {
+  albumGrid.replaceChildren();
+  flippedCount = 0;
+  finalMessage.textContent = '';
+  finalMessage.classList.remove('show');
+
   messages.forEach((msg) => {
     const card = document.createElement('div');
     card.className = 'flip-card';
