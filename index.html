@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Le S 💖</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Floating hearts background -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Gift Scene -->
+  <div class="scene" id="giftScene">
+    <h1 class="title">For My Le S 👑</h1>
+    <p class="subtitle">Tap the box to open your gift</p>
+
+    <div class="gift-wrapper" id="giftWrapper">
+      <div class="gift-box" id="giftBox">
+        <!-- Lid -->
+        <div class="lid" id="lid">
+          <div class="lid-top"></div>
+          <div class="ribbon-h"></div>
+          <div class="ribbon-v"></div>
+          <div class="bow">
+            <div class="bow-left"></div>
+            <div class="bow-right"></div>
+            <div class="bow-center"></div>
+          </div>
+          <div class="kitty">🐱</div>
+        </div>
+
+        <!-- 3D Box sides -->
+        <div class="box">
+          <div class="face front">
+            <span>🎀</span>
+            <span>🐱</span>
+            <span>🎀</span>
+          </div>
+          <div class="face back"></div>
+          <div class="face left"></div>
+          <div class="face right"></div>
+          <div class="face bottom"></div>
+        </div>
+
+        <!-- Inside content -->
+        <div class="inside" id="inside">
+          <div class="balloons" id="balloons"></div>
+          <div class="items">
+            <div class="item">💄</div>
+            <div class="item">👑</div>
+            <div class="item">🐱</div>
+            <div class="item">💖</div>
+            <div class="item">🎁</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint" id="hint">Click the box!</p>
+  </div>
+
+  <!-- Album Scene -->
+  <div class="album-scene hidden" id="albumScene">
+    <div class="album-card">
+      <h2>💕 Lovely Album 💕</h2>
+      <p class="album-intro">Because you deserve everything beautiful in this world</p>
+      <p class="album-sub">Tap each card to flip it and discover a message ✨</p>
+
+      <div class="grid" id="albumGrid"></div>
+
+      <p class="final-message" id="finalMessage"></p>
+
+      <button class="hearts-btn" id="heartsBtn">💖 Send a Rain of Hearts 💖</button>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
