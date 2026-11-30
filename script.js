@@ -26,10 +26,59 @@ const backBtn = document.getElementById('backBtn');
 const heartsBg = document.getElementById('heartsBg');
 const balloonsContainer = document.getElementById('balloons');
 const confettiCanvas = document.getElementById('confetti');
+const backgroundMusic = document.getElementById('backgroundMusic');
+const musicToggle = document.getElementById('musicToggle');
 const ctx = confettiCanvas.getContext('2d');
 
 let opened = false;
 let flippedCount = 0;
+let musicUnavailable = false;
+
+// ========== BACKGROUND MUSIC ==========
+function updateMusicButton() {
+  if (musicUnavailable) {
+    musicToggle.textContent = 'Music unavailable';
+    musicToggle.setAttribute('aria-label', 'Background music unavailable');
+    return;
+  }
+
+  const isPlaying = !backgroundMusic.paused;
+  musicToggle.textContent = isPlaying ? '⏸️ Pause music' : '🎵 Play music';
+  musicToggle.setAttribute('aria-label', isPlaying ? 'Pause background music' : 'Play background music');
+  musicToggle.setAttribute('aria-pressed', String(isPlaying));
+}
+
+function playBackgroundMusic() {
+  backgroundMusic.play().then(updateMusicButton).catch((error) => {
+    if (error.name === 'NotAllowedError') {
+      updateMusicButton();
+      return;
+    }
+
+    musicUnavailable = true;
+    updateMusicButton();
+    console.error('Background music could not be played:', error);
+  });
+}
+
+musicToggle.addEventListener('click', () => {
+  if (backgroundMusic.paused) {
+    playBackgroundMusic();
+  } else {
+    backgroundMusic.pause();
+    updateMusicButton();
+  }
+});
+
+backgroundMusic.addEventListener('play', updateMusicButton);
+backgroundMusic.addEventListener('pause', updateMusicButton);
+backgroundMusic.addEventListener('error', () => {
+  musicUnavailable = true;
+  updateMusicButton();
+  console.error('Background music file could not be loaded.');
+});
+
+playBackgroundMusic();
 
 // ========== BACKGROUND HEARTS ==========
 function createBackgroundHearts() {
@@ -49,6 +98,7 @@ function createBackgroundHearts() {
 giftBox.addEventListener('click', () => {
   if (opened) return;
   opened = true;
+  if (backgroundMusic.paused) playBackgroundMusic();
   document.getElementById('hint').style.opacity = '0';
 
   // Open lid with nice 3D motion
